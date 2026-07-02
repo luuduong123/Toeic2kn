@@ -217,16 +217,33 @@ function loadQuestion() {
   // Top badges
   questionNumberBadge.textContent = `Câu ${currentQuestionIndex + 1} / ${filteredQuestions.length}`;
   topicBadge.textContent = `Chủ đề ${question.topicId}: ${question.topicName}`;
-  
-  // Word Info — always show the tested term (could be synonym)
-  focusWord.textContent = question.testedTerm;
-  focusPos.textContent = `(${question.pos})`;
 
   // Question text
   questionSentence.textContent = question.question;
 
   // Check if this question is already answered
   const previousAnswer = answeredMap[question.id];
+
+  // ── Vocab focus-box: chỉ hiện từ sau khi người dùng đã trả lời ──────────
+  if (previousAnswer) {
+    // Đã trả lời → hiện từ vựng thật và loại từ
+    focusWord.textContent = question.testedTerm;
+    focusWord.classList.remove('word-hidden');
+    focusPos.textContent = `(${question.pos})`;
+    focusPos.style.visibility = 'visible';
+    // Enable nút phát âm từ
+    btnPronounceWord.disabled = false;
+    btnPronounceWord.classList.remove('btn-disabled');
+  } else {
+    // Chưa trả lời → ẩn từ vựng, hiện dấu "???"
+    focusWord.textContent = '???';
+    focusWord.classList.add('word-hidden');
+    focusPos.textContent = '';
+    focusPos.style.visibility = 'hidden';
+    // Disable nút phát âm từ (chỉ disable từ, câu vẫn OK)
+    btnPronounceWord.disabled = true;
+    btnPronounceWord.classList.add('btn-disabled');
+  }
 
   // ── Explanation box + Vietnamese translation ──────────────────────────
   // Only show if this question was already answered (restoring state)
@@ -335,7 +352,15 @@ function handleOptionClick(clickedBtn, chosenOption, question) {
       btn.classList.add('incorrect');
     }
   });
-  
+
+  // Sau khi trả lời → reveal từ vựng và enable nút phát âm từ
+  focusWord.textContent = question.testedTerm;
+  focusWord.classList.remove('word-hidden');
+  focusPos.textContent = `(${question.pos})`;
+  focusPos.style.visibility = 'visible';
+  btnPronounceWord.disabled = false;
+  btnPronounceWord.classList.remove('btn-disabled');
+
   // Show explanation and highlighted viet meaning
   explanationBox.classList.add('active');
   explanationText.textContent = question.explanation;

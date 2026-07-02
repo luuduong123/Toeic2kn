@@ -1228,3 +1228,34 @@ mark.viet-answer-highlight {
 [data-theme="light"] .question-meta {
   color: var(--text-secondary);
 }
+
+/* ── Ẩn từ vựng khi chưa trả lời (word-hidden) ── */
+#focus-word.word-hidden {
+  color: transparent;
+  background: linear-gradient(135deg, rgba(160,130,255,0.18), rgba(20,184,166,0.12));
+  background-clip: text;
+  -webkit-background-clip: text;
+  letter-spacing: 0.08em;
+  font-style: italic;
+  filter: blur(0px);
+  user-select: none;
+  /* Làm chữ "???" nổi bật kiểu bí ẩn */
+  -webkit-text-fill-color: transparent;
+  background: linear-gradient(90deg,
+    hsla(263,75%,65%,0.5) 0%,
+    hsla(174,80%,50%,0.5) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: none;
+}
+
+/* Nút phát âm từ khi bị disable */
+.btn-audio.btn-disabled,
+.btn-audio:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
+  filter: grayscale(60%);
+  box-shadow: none !important;
+  transform: none !important;
+}
