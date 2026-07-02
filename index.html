@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TOEIC Vocab Pro - 600 Essential Words</title>
+  <!-- Outfit & Inter Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Dynamic Background Lights -->
+  <div class="bg-glow violet"></div>
+  <div class="bg-glow teal"></div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header glass-card">
+      <div class="logo">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <span>TOEIC Vocab Pro</span>
+      </div>
+      <nav class="nav-tabs">
+        <button id="tab-quiz" class="nav-tab active">
+          <i class="fa-solid fa-circle-play"></i> Luyện Tập
+        </button>
+        <button id="tab-library" class="nav-tab">
+          <i class="fa-solid fa-book"></i> Thư Viện Từ Vựng
+        </button>
+      </nav>
+      <div class="header-controls">
+        <button id="theme-toggle-btn" class="btn-theme-toggle" title="Đổi giao diện Sáng/Tối">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <div class="tts-voice-control">
+          <i class="fa-solid fa-volume-high"></i>
+          <select id="voice-select" class="voice-dropdown" title="Select Speech Voice">
+            <option value="">Giọng đọc mặc định</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- QUIZ MODE -->
+      <section id="quiz-section" class="content-section active">
+        <div class="grid-layout">
+          <!-- Sidebar Controls -->
+          <aside class="sidebar-panel glass-card">
+            <div class="panel-header">
+              <h3><i class="fa-solid fa-chart-simple"></i> Trạng Thái Học</h3>
+            </div>
+            
+            <div class="stats-grid">
+              <div class="stat-box">
+                <span class="stat-label">Điểm Số</span>
+                <span id="score-display" class="stat-value">0</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">Đã Làm</span>
+                <span id="completed-display" class="stat-value">0</span>
+              </div>
+            </div>
+
+            <div class="progress-container">
+              <div class="progress-header">
+                <span>Tiến trình chung</span>
+                <span id="progress-percent">0%</span>
+              </div>
+              <div class="progress-bar">
+                <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <hr class="panel-divider">
+
+            <div class="setup-group">
+              <label for="start-index-input" class="group-title">
+                <i class="fa-solid fa-list-ol"></i> Chọn câu bắt đầu
+              </label>
+              <div class="input-inline">
+                <input type="number" id="start-index-input" min="1" max="937" value="1" class="custom-input">
+                <button id="btn-jump" class="btn-secondary">Đi tới</button>
+              </div>
+              <small class="help-text">Tổng số câu hỏi: <span id="total-questions-lbl">937</span></small>
+            </div>
+
+            <hr class="panel-divider">
+
+            <div class="setup-group">
+              <span class="group-title"><i class="fa-solid fa-filter"></i> Lọc theo chủ đề</span>
+              <select id="topic-filter" class="custom-select">
+                <option value="all">Tất cả chủ đề</option>
+              </select>
+            </div>
+          </aside>
+
+          <!-- Quiz Question Card -->
+          <div class="quiz-container">
+            <div class="quiz-card glass-card" id="quiz-card">
+              <div class="card-top-info">
+                <span id="question-number-badge" class="badge-index">Câu 1 / 937</span>
+                <span id="topic-badge" class="badge-topic">Chủ đề: Contracts</span>
+              </div>
+
+              <!-- Pronunciation Pulsing Area -->
+              <div class="vocab-focus-box">
+                <div class="vocab-word-info">
+                  <h2 id="focus-word">abide by</h2>
+                  <span id="focus-pos" class="word-pos">(v)</span>
+                </div>
+                <div class="tts-btn-group">
+                  <button id="btn-pronounce-word" class="btn-audio btn-audio-word" title="Đọc từ vựng">
+                    <i class="fa-solid fa-font"></i>
+                    <span class="pulse-wave"></span>
+                    <span class="btn-audio-label">Từ</span>
+                  </button>
+                  <button id="btn-pronounce-sentence" class="btn-audio btn-audio-sentence" title="Đọc câu hỏi">
+                    <i class="fa-solid fa-volume-high"></i>
+                    <span class="pulse-wave"></span>
+                    <span class="btn-audio-label">Câu</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="question-text">
+                <p id="question-sentence">All members of the association must _______ the constitution and bylaws.</p>
+                <p id="viet-translation" class="viet-translation"></p>
+              </div>
+
+              <div class="options-grid" id="options-container">
+                <!-- Buttons will be dynamically inserted here -->
+                <button class="option-btn">A. Option 1</button>
+                <button class="option-btn">B. Option 2</button>
+                <button class="option-btn">C. Option 3</button>
+                <button class="option-btn">D. Option 4</button>
+              </div>
+
+              <!-- Explanation Area (Initially Hidden) -->
+              <div class="explanation-box" id="explanation-box">
+                <div class="explanation-header">
+                  <i class="fa-solid fa-circle-info"></i> Giải thích chi tiết
+                </div>
+                <p id="vocab-viet-meaning" class="vocab-viet-meaning"></p>
+                <p id="explanation-text">Giải thích chi tiết về đáp án...</p>
+              </div>
+
+              <!-- Card Navigation Footer -->
+              <div class="card-footer">
+                <button id="btn-prev" class="btn-nav" disabled>
+                  <i class="fa-solid fa-arrow-left"></i> Câu Trước
+                </button>
+                <button id="btn-next" class="btn-nav">
+                  Câu Tiếp Theo <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LIBRARY MODE -->
+      <section id="library-section" class="content-section">
+        <div class="library-container glass-card">
+          <div class="library-header">
+            <h2><i class="fa-solid fa-book-open"></i> Thư Viện Từ Vựng TOEIC</h2>
+            <p>Khám phá toàn bộ 600 từ vựng cốt lõi theo chủ đề cùng các định nghĩa tiếng Anh, tiếng Việt và từ đồng nghĩa.</p>
+          </div>
+
+          <!-- Library Filter Bar -->
+          <div class="filter-bar">
+            <div class="search-box">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" id="library-search" placeholder="Tìm kiếm từ vựng hoặc nghĩa tiếng Việt...">
+            </div>
+            <div class="select-box">
+              <select id="library-topic-select" class="custom-select">
+                <option value="all">Tất cả chủ đề</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Topic List Accordion -->
+          <div id="library-topics-list" class="topics-accordion">
+            <!-- Topic Accordions will be dynamically rendered here -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>© 2026 TOEIC Vocab Pro. Designed for high performance learning.</p>
+    </footer>
+  </div>
+
+  <!-- Audio elements for correct/incorrect sounds (optional web-synthesized sounds will be used as fallback) -->
+  <audio id="audio-correct" src="https://assets.mixkit.co/active_storage/sfx/2013/2013-84.wav" preload="auto"></audio>
+  <audio id="audio-incorrect" src="https://assets.mixkit.co/active_storage/sfx/2019/2019-84.wav" preload="auto"></audio>
+
+  <!-- Load Data and Main Script -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
